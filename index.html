@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pennate</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    // apply the saved theme before the first paint to avoid a flash;
+    // without a saved choice follow the OS
+    try {
+      var t = localStorage.getItem("pennate.theme");
+      if (t !== "light" && t !== "dark") {
+        t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" crossorigin src="./assets/index-dPo_pcpA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4KZkmGe.css">
+</head>
+<body>
+  <div id="app"></div>
+</body>
+</html>

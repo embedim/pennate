@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Shared board parts. Drawn once; boards place them with <use> and set
+       the led colours from the theme. -->
+  <symbol id="led-smd" viewBox="0 0 14 8">
+    <!-- SMD pads -->
+    <rect x="0" y="1" width="4" height="6" rx="0.8" fill="var(--led-pad, #c9cfcb)" />
+    <rect x="10" y="1" width="4" height="6" rx="0.8" fill="var(--led-pad, #c9cfcb)" />
+    <!-- body and die -->
+    <rect x="3.2" y="1.8" width="7.6" height="4.4" rx="0.7" fill="var(--led-body, #2f6f3a)" />
+    <rect x="5.7" y="2.7" width="2.6" height="2.6" rx="0.4" fill="var(--led-die, #5f9a68)" />
+    <!-- a small highlight so the part reads as a package, not a flat box -->
+    <path d="M4.2 2.4h5.6" stroke="var(--led-shine, #ffffff)" stroke-opacity=".18"
+          stroke-width=".5" stroke-linecap="round" />
+  </symbol>
+</svg>

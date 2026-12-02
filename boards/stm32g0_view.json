@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "target": "stm32g0",
+ "unit": "mm",
+ "scale": 10,
+ "margin": 0.8,
+ "board_size": { "w": 23.5, "h": 40.5 },
+ "holes": [
+  {
+   "at": [1.5, 39],
+   "count": 8,
+   "pitch": 2.54,
+   "angle": 270,
+   "pad": 1.5,
+   "hole": 1,
+   "pins": { "1": "gpio.p0" }
+  },
+  {
+   "at": [22, 39],
+   "count": 8,
+   "pitch": 2.54,
+   "angle": 270,
+   "pad": 1.5,
+   "hole": 1,
+   "pins": { "1": "gpio.p1" }
+  },
+  {
+   "at": [20.5, 6.5],
+   "count": 10,
+   "pitch": 2,
+   "angle": 180,
+   "pad": 1.5,
+   "hole": 1,
+   "power": { "12V": [1] }
+  }
+ ],
+ "silk": [],
+ "instances": [
+  {
+   "id": "led",
+   "symbol": "led-smd",
+   "at": [2, 12],
+   "rot": 90,
+   "label": "RUN",
+   "bind": { "type": "led" }
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "schema": 1,
+ "unit": "mm",
+ "symbols": {
+  "led-smd": {
+   "size": [1.4, 0.8],
+   "pins": {
+    "anode": [0.05, 0.4],
+    "cathode": [1.35, 0.4]
+   }
+  }
+ }
+}

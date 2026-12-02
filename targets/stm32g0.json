@@ -1,0 +1,18 @@
+{
+ "schema": 1,
+ "target": "stm32g0",
+ "pins": [
+  {"dir": "in", "hw": "pb1", "id": 0, "kind": "gpio", "name": "gpio.p0", "pin": 1, "port": "B", "pull": "up", "short": "p0"},
+  {"dir": "out", "hw": "pb2", "id": 1, "kind": "gpio", "name": "gpio.p1", "pin": 2, "port": "B", "pull": "none", "short": "p1"},
+  {"dir": "out", "hw": "pa8", "id": 2, "kind": "gpio", "name": "gpio.p2", "pin": 8, "port": "A", "pull": "none", "short": "p2"},
+  {"dir": "in", "hw": "pa2", "id": 16, "kind": "adc", "name": "adc.a0", "pin": 2, "port": "A", "short": "a0"},
+  {"dir": "in", "hw": "pa3", "id": 17, "kind": "adc", "name": "adc.a1", "pin": 3, "port": "A", "short": "a1"},
+  {"dir": "in", "hw": "pa4", "id": 18, "kind": "adc", "name": "adc.a2", "pin": 4, "port": "A", "short": "a2"},
+  {"dir": "in", "hw": "pa5", "id": 19, "kind": "adc", "name": "adc.a3", "pin": 5, "port": "A", "short": "a3"},
+  {"dir": "in", "hw": "pa6", "id": 20, "kind": "adc", "name": "adc.a4", "pin": 6, "port": "A", "short": "a4"},
+  {"dir": "in", "hw": "pa7", "id": 21, "kind": "adc", "name": "adc.a5", "pin": 7, "port": "A", "short": "a5"},
+  {"dir": "in", "hw": "pb0", "id": 22, "kind": "adc", "name": "adc.a6", "pin": 0, "port": "B", "short": "a6"},
+  {"dir": "out", "hw": "pa15", "id": 32, "kind": "pwm", "name": "pwm.w0", "pin": 15, "port": "A", "short": "w0"},
+  {"dir": "out", "hw": "pb7", "id": 33, "kind": "pwm", "name": "pwm.w1", "pin": 7, "port": "B", "short": "w1"}
+ ]
+}
