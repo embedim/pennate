@@ -1,0 +1,668 @@
+<!DOCTYPE HTML>
+<html lang="ru" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Встроенные функции - Toocan Cookbook</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="custom-05085c17.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-6eddf5f3.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-fdabcf3b.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Toocan Cookbook</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="контрольные-суммы-и-e2e"><a class="header" href="#контрольные-суммы-и-e2e">Контрольные суммы и E2E</a></h1>
+<p>Шлюз, который меняет данные кадра, обычно должен пересчитать и контрольную сумму. Эта глава о трёх уровнях:
+XOR, CRC-8 и защита AUTOSAR E2E, где счётчик и CRC лежат в самом кадре.</p>
+<h2 id="xor-и-crc-8-встроенными-функциями"><a class="header" href="#xor-и-crc-8-встроенными-функциями">XOR и CRC-8 встроенными функциями</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Функция</th><th>Результат</th><th>Действие</th></tr>
+</thead>
+<tbody>
+<tr><td><code>xorSum(m, from, to)</code></td><td><code>byte</code></td><td>XOR байтов кадра <code>m</code> с номера <code>from</code> по номер <code>to</code> включительно</td></tr>
+<tr><td><code>crc8(m, from, to, poly, init)</code></td><td><code>byte</code></td><td>CRC-8 тех же байтов с полиномом <code>poly</code> и начальным значением <code>init</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Номера границ включительно. Это видно по скрипту <code>can1_to_can2</code>: полезная нагрузка это байты 0..5, байт 6 хранит число
+установленных бит, а байт 7 получает <code>xorSum(this, 0, 6)</code>, то есть XOR байтов 0..6:</p>
+<h3 id="gateway"><a class="header" href="#gateway">Gateway</a></h3>
+<pre><code class="language-c">variables
+{
+  msTimer quiet;
+  message CAN2.0x7FE beat;
+  byte forwarded;
+  byte silences;
+}
+
+on preStart
+{
+  beat.datalen = 3;
+  forwarded = 0;
+  silences = 0;
+}
+
+on message CAN1.0x100-0x1FF
+{
+  byte v;
+  byte bits = 0;
+
+  if (!isTimerActive(quiet)) silences++;
+  setTimer(quiet, 500);
+  forwarded++;
+  if (isStdId(this.id)) this.id = mkExtId(0x18FF0000 + valOfId(this.id));
+  this.datalen = 8;
+  v = this.byte(0);
+  do
+  {
+    bits += v &amp; 1;
+    v &gt;&gt;= 1;
+  } while (v != 0);
+  this.byte(6) = bits;
+  this.byte(7) = xorSum(this, 0, 6);
+  this.can = 2;
+  output(this);
+}
+
+on message CAN1.0x300x-0x3FFx
+{
+  byte v;
+  byte bits = 0;
+
+  if (!isTimerActive(quiet)) silences++;
+  setTimer(quiet, 500);
+  forwarded++;
+  if (isExtId(this.id)) this.id = valOfId(this.id) &amp; 0x7FF;
+  this.datalen = 8;
+  v = this.byte(0);
+  do
+  {
+    bits += v &amp; 1;
+    v &gt;&gt;= 1;
+  } while (v != 0);
+  this.byte(6) = bits;
+  this.byte(7) = xorSum(this, 0, 6);
+  this.can = 2;
+  output(this);
+}
+
+on timer quiet
+{
+  beat.byte(0) = forwarded;
+  beat.byte(1) = silences;
+  output(beat);
+}
+
+on stopMeasurement
+{
+  print("stopped: %d frames, %d silences", forwarded, silences);
+}
+</code></pre>
+<p>Скрипт делает сразу несколько вещей:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Задача</th><th>Приём</th></tr>
+</thead>
+<tbody>
+<tr><td>id стандартного кадра <code>0x100..0x1FF</code> превращается в расширенный <code>0x18FF0000 + id</code></td><td><code>isStdId</code>, <code>mkExtId</code>, <code>valOfId</code></td></tr>
+<tr><td>id расширенного кадра <code>0x300x..0x3FFx</code> превращается в стандартный с теми же 11 битами</td><td><code>isExtId</code>, <code>valOfId(...) &amp; 0x7FF</code></td></tr>
+<tr><td>число установленных бит байта 0 в байте 6</td><td>цикл <code>do/while</code></td></tr>
+<tr><td>XOR байтов 0..6 в байте 7</td><td><code>xorSum</code></td></tr>
+<tr><td>учёт кадров и пауз</td><td>глобальные счётчики и таймер <code>quiet</code>, <code>isTimerActive</code></td></tr>
+<tr><td>итог при остановке</td><td><code>on stopMeasurement</code> с <code>print</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Здесь два обработчика почти одинаковы: один для стандартных id (<code>0x100-0x1FF</code>), другой для расширенных
+(<code>0x300x-0x3FFx</code>).</p>
+<h2 id="crc-8-таблицей-и-встроенным-вызовом"><a class="header" href="#crc-8-таблицей-и-встроенным-вызовом">CRC-8 таблицей и встроенным вызовом</a></h2>
+<p>Скрипт <code>dual_rate_crc</code> (он полностью показан в главе <a href="07_functions.html">«Функции»</a>) считает CRC-8 двумя способами и кладёт результаты в два
+байта кадра, чтобы их можно было сравнить:</p>
+<pre><code class="language-c">byte frameCrc(int n)
+{
+  byte crc = 0;
+  int i;
+
+  for (i = 0; i &lt; n; i++)
+  {
+    crc ^= work.byte(i);
+    crc = crcTab[crc &gt;&gt; 4] ^ (crc &lt;&lt; 4);
+    crc = crcTab[crc &gt;&gt; 4] ^ (crc &lt;&lt; 4);
+  }
+  return crc;
+}
+</code></pre>
+<ul>
+<li>таблица <code>crcTab</code> на 16 значений хранит CRC для одного полубайта; за байт делается два шага;</li>
+<li><code>work.byte(6) = frameCrc(6)</code>: считает по таблице байты 0..5, полином 0x1D, старт 0;</li>
+<li><code>work.byte(7) = crc8(work, 0, 5, 0x1D, 0)</code>: то же встроенной функцией.</li>
+</ul>
+<p>Оба результата должны совпадать, поэтому в скрипте они стоят рядом (так проверяют, что таблица и полином записаны
+верно). Встроенный <code>crc8</code> короче: таблица в скрипте не нужна.</p>
+<h2 id="статистика-с-включаемым-файлом"><a class="header" href="#статистика-с-включаемым-файлом">Статистика с включаемым файлом</a></h2>
+<p><code>fd_stats_relay</code> пересылает все кадры can1 (классические и FD) с подсчётом: длина разбивается на классы, нулевые
+байты считаются циклом, каждый 10-й кадр шлюз отправляет сводку на can2. Константы лежат в отдельном файле
+<code>limits.cgh</code>, который подключается разделом <code>includes</code>:</p>
+<pre><code class="language-c">includes
+{
+  #include "limits.cgh"
+}
+
+variables
+{
+  message * work;
+  message CAN2.0x6F0 stats;
+  byte lenClass[4];
+  word total;
+  dword bytesTotal;
+  char delta;
+  int avg;
+  byte chk;
+}
+
+void countLength(int len)
+{
+  switch (len)
+  {
+    case 0:
+      lenClass[0]++;
+      break;
+    case 1..8:
+      lenClass[1]++;
+      break;
+    case 12, 16, 20, 24:
+      lenClass[2]++;
+      break;
+    default:
+      lenClass[3]++;
+      break;
+  }
+}
+
+byte zeroBytes()
+{
+  int i = 0;
+  byte z = 0;
+
+  while (i &lt; work.datalen)
+  {
+    i++;
+    if (work.byte(i - 1) != 0) continue;
+    z++;
+  }
+  return z;
+}
+
+on start
+{
+  int i;
+
+  for (i = 0; i &lt; elCount(lenClass); i++) lenClass[i] = 0;
+}
+
+on message CAN1.*
+{
+  work = this;
+  countLength(this.datalen);
+  total++;
+  bytesTotal += this.datalen;
+  avg = bytesTotal / total;
+  delta = this.byte(0) - 128;
+  chk = (chk ^ this.byte(0)) &lt;&lt; 1 | chk &gt;&gt; 7;
+  this.brs = (this.fdf &amp;&amp; this.datalen &gt; BRS_MIN) ? 1 : 0;
+  this.byte(0) = this.byte(0) &amp; ~TAG;
+  this.can = 2;
+  output(this);
+  if (total % 10 == 0)
+  {
+    stats.datalen = 8;
+    stats.word(0) = total;
+    stats.word(2) = avg;
+    stats.byte(4) = zeroBytes();
+    stats.byte(5) = chk;
+    stats.byte(6) = delta;
+    stats.byte(7) = lenClass[3];
+    output(stats);
+    print("n=%u avg=%d chk=%02X class=%c", total, avg, chk, 'A' + lenClass[1] % 26);
+  }
+}
+</code></pre>
+<p>Приёмы в нём:</p>
+<ul>
+<li><code>includes { #include "limits.cgh" }</code>: константы <code>BRS_MIN</code> и <code>TAG</code> приходят из общего файла (раздел «Подключение файла»
+в главе «Переменные, типы и выражения»);</li>
+<li><code>message * work;</code>: глобальный кадр служит рабочей копией, функции <code>zeroBytes()</code> и <code>countLength()</code> видят его без параметров;</li>
+<li><code>lenClass[4]</code>: массив счётчиков по классам длины;</li>
+<li><code>this.brs = (this.fdf &amp;&amp; this.datalen &gt; BRS_MIN) ? 1 : 0;</code>: кадр FD длиннее 12 байт уходит с переключением скорости;</li>
+<li><code>this.byte(0) &amp; ~TAG</code> сбрасывает биты байта 0, помеченные в <code>TAG</code>;</li>
+<li><code>print("n=%u avg=%d ...", ...)</code> печатает состояние в консоль.</li>
+</ul>
+<h2 id="autosar-e2e"><a class="header" href="#autosar-e2e">AUTOSAR E2E</a></h2>
+<p>E2E это защита целостности кадра: счётчик и контрольная сумма лежат <strong>в самом кадре</strong>, приёмник по ним видит потерю,
+повтор и порчу. Шлюзу E2E нужен в двух случаях: переслать защищённый кадр дальше (с исправленной суммой, если изменили
+данные) и отправить свой защищённый кадр.</p>
+<p>Поддерживаются профили <strong>p01</strong> и <strong>p11</strong> (AUTOSAR PRS E2EProtocol R22-11).</p>
+<h3 id="описание-в-кадре"><a class="header" href="#описание-в-кадре">Описание в кадре</a></h3>
+<p>Блок <code>e2e</code> стоит в объявлении кадра, рядом с сигналами:</p>
+<pre><code class="language-c">message CAN1.0x100 engine
+{
+  e2e p01 { dataid = 0x123; mode = both; }
+}
+</code></pre>
+<p>После этого кадр защищается при отправке сам.</p>
+<h3 id="профили"><a class="header" href="#профили">Профили</a></h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th></th><th><code>p01</code></th><th><code>p11</code></th></tr>
+</thead>
+<tbody>
+<tr><td>CRC</td><td>CRC-8, полином 0x1D (SAE J1850), начальное значение и XOR 0</td><td>тот же</td></tr>
+<tr><td>Счётчик</td><td>4 бита, 0..14 (значение 15 не используется)</td><td>то же</td></tr>
+<tr><td>Положение полей</td><td><strong>задано профилем</strong>: CRC в байте 0, счётчик в младшем полубайте байта 1</td><td>задаётся блоком: <code>crc @ бит</code>, <code>counter @ бит</code>, <code>nibble @ бит</code></td></tr>
+<tr><td>Data ID</td><td>16 бит; режимы <code>both</code>, <code>alt</code>, <code>low</code>, <code>nibble</code></td><td>16 бит; режимы <code>both</code>, <code>nibble</code></td></tr>
+<tr><td>Порядок в CRC</td><td>сначала байты Data ID, потом все байты кадра по порядку, кроме байта с CRC</td><td>то же</td></tr>
+</tbody>
+</table>
+</div>
+<p>Ключи блока:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Ключ</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td><code>dataid = n;</code></td><td><strong>обязательный</strong>, 0..0xFFFF</td></tr>
+<tr><td><code>mode = both|alt|low|nibble;</code></td><td>как Data ID входит в CRC; по умолчанию <code>both</code></td></tr>
+<tr><td><code>maxdelta = n;</code></td><td>1..14, по умолчанию 1: наибольший шаг счётчика, который <code>e2eCheck</code> ещё считает потерей данных</td></tr>
+<tr><td><code>crc @ бит</code>, <code>counter @ бит</code>, <code>nibble @ бит</code></td><td>только <code>p11</code>: смещения в битах (CRC кратно 8, счётчик кратно 4)</td></tr>
+</tbody>
+</table>
+</div>
+<p>Смещения это номера битов данных как в AUTOSAR: бит <code>k</code> это бит <code>k % 8</code> байта <code>k / 8</code>. Поля заголовка не пересекаются
+между собой и с сигналами кадра.</p>
+<h3 id="что-делает-программа"><a class="header" href="#что-делает-программа">Что делает программа</a></h3>
+<p><strong>Пересылка принятого кадра: <code>output(this)</code> в <code>on message имя</code>.</strong> Если у кадра один селектор и есть блок <code>e2e</code>, перед
+<code>output</code> компилятор сам вставляет <code>e2eForward</code>. Он <strong>сохраняет счётчик, с которым кадр пришёл</strong>, и пересчитывает CRC по
+текущим данным. Пропуск или повтор во входном потоке на выходе будет таким же: шлюз не вносит рассинхрона.</p>
+<p><strong>Кадр, который делает скрипт: <code>output(m)</code> кадра из <code>variables</code> с блоком.</strong> Здесь вызывается <code>e2eProtect</code>: он записывает
+собственный счётчик кадра (0, 1, …, 14, 0, …), считает CRC и увеличивает счётчик. Первый такой кадр несёт счётчик 0.
+Счётчик свой на каждое сообщение и сбрасывается при запуске программы. Копия принятого кадра (<code>m = this</code>) для компилятора это
+кадр из <code>variables</code>: <code>output(m)</code> берёт собственный счётчик, а не принятый.</p>
+<p><strong>Проверка: <code>e2eCheck(m)</code>.</strong> Сама никогда не вызывается и кадр не меняет. Возвращает статус (предопределённые константы):</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Статус</th><th>Значение</th></tr>
+</thead>
+<tbody>
+<tr><td><code>E2E_OK</code> (0)</td><td>CRC верен и счётчик шагнул на 1 (или это первый кадр)</td></tr>
+<tr><td><code>E2E_ERROR</code> (1)</td><td>неверный CRC, или Data ID не совпал, или счётчик 15, или кадр короче заголовка</td></tr>
+<tr><td><code>E2E_REPEATED</code> (2)</td><td>счётчик не изменился</td></tr>
+<tr><td><code>E2E_OKSOMELOST</code> (3)</td><td>счётчик шагнул на 2..<code>maxdelta</code></td></tr>
+<tr><td><code>E2E_WRONGSEQ</code> (4)</td><td>шаг больше <code>maxdelta</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Последний принятый счётчик хранится на каждый кадр с блоком и запоминается после любого кадра с верным CRC.</p>
+<h3 id="профиль-1"><a class="header" href="#профиль-1">Профиль 1</a></h3>
+<p>Все четыре режима Data ID на одном скрипте:</p>
+<pre><code class="language-c">/* E2E profile 1 (CRC-8 0x1D, counter 0..14 in the low nibble of byte 1, CRC in byte 0), the four Data ID modes. A frame that leaves by
+   output(this) in the handler of a message with an e2e block is forwarded: it keeps the counter it came with (also a 15, also after a skip)
+   and gets the CRC (and the Data ID nibble) written over the frame as it is. A frame the script makes (output of the message variable g, also
+   `g = this`) is protected with the own counter 0, 1, 2, ... that the forwarded frames do not move. e2eCheck(this) reports the counter step
+   of the frame it receives (E2E_OK 0, E2E_ERROR 1, E2E_REPEATED 2, E2E_OKSOMELOST 3, E2E_WRONGSEQ 4). The expected frames of the vector are
+   made by the Python library autosar-e2e (scripts/e2e_cases.py write). */
+variables
+{
+  message CAN1.0x10 mb { e2e p01 { dataid = 0x123; mode = both; } }
+  message CAN1.0x11 ma { e2e p01 { dataid = 0x123; mode = alt; } }
+  message CAN1.0x12 ml { e2e p01 { dataid = 0x23; mode = low; } }
+  message CAN1.0x13 mn { e2e p01 { dataid = 0x123; mode = nibble; } }
+  message CAN1.0x14 mc { e2e p01 { dataid = 0x123; mode = both; maxdelta = 3; } }
+  message CAN2.0x15 res;
+  message CAN2.0x16 g { e2e p01 { dataid = 0x123; mode = both; } }
+}
+
+on message mb { this.can = 2; output(this); }
+on message ma { this.can = 2; output(this); }
+on message ml { this.can = 2; output(this); }
+on message mn { this.can = 2; output(this); }
+on message mc { res.datalen = 1; res.byte(0) = e2eCheck(this); output(res); }
+on message CAN1.0x16 { g.datalen = 8; g.dword(0) = this.dword(0); g.dword(4) = this.dword(4); output(g); }
+on message CAN1.0x17 { g = this; g.id = 0x18; g.can = 2; output(g); }
+</code></pre>
+<p>Что в нём видно:</p>
+<ul>
+<li>четыре кадра <code>mb</code>, <code>ma</code>, <code>ml</code>, <code>mn</code> с разными режимами (<code>both</code>, <code>alt</code>, <code>low</code>, <code>nibble</code>) просто пересылаются: у каждого
+из них в <code>on message имя</code> один <code>output(this)</code>, а CRC пересчитывается автоматически;</li>
+<li>кадр <code>mc</code> с <code>maxdelta = 3</code> не пересылается, а проверяется: статус <code>e2eCheck(this)</code> уходит в байте 0 кадра <code>res</code>;</li>
+<li>кадр <code>g</code> создаётся самим скриптом (<code>g.dword(0) = ...</code>): при <code>output(g)</code> он получает <strong>собственный</strong> счётчик 0, 1, 2, …;</li>
+<li><code>g = this</code> (последний обработчик) копирует принятый кадр в кадр с блоком <code>e2e</code>: на выходе снова собственный счётчик.</li>
+</ul>
+<h3 id="профиль-11"><a class="header" href="#профиль-11">Профиль 11</a></h3>
+<p>Профиль 11 позволяет задать положение полей заголовка:</p>
+<pre><code class="language-c">/* E2E profile 11: the header fields at offsets of the script (bit k is bit k % 8 of byte k // 8), Data ID modes both (11A) and nibble (11C).
+   0x30 and 0x31: the standard header (CRC byte 0, counter and Data ID nibble in byte 1); 0x32: the example of table 6.92 of the specification
+   (CRC at bit 64, counter at 72, nibble at 76, a 16-byte FD frame); 0x33 and 0x34: a counter that is not next to the CRC. A forwarded frame keeps
+   the counter it came with (a skip, a 15) and gets the CRC and the nibble written over it. The expected frames come from the Python library
+   autosar-e2e where the header is the standard one at a byte offset, from the model of the spec for 0x33 and 0x34 (scripts/e2e_cases.py write).
+   0x35 reports the counter step of the frames it receives (maxdelta 2). 0x37 makes frames of the message variable gp, which get the own
+   counter 0, 1, 2, ... */
+variables
+{
+  message CAN1.0x30 ma { e2e p11 { dataid = 0x123; mode = both; } }
+  message CAN1.0x31 mc { e2e p11 { dataid = 0x123; mode = nibble; } }
+  message CAN1.0x32 mo { e2e p11 { crc @ 64; counter @ 72; nibble @ 76; dataid = 0x123; mode = nibble; } }
+  message CAN1.0x33 mf { e2e p11 { crc @ 8; counter @ 36; dataid = 0x321; mode = both; } }
+  message CAN1.0x34 mn { e2e p11 { crc @ 16; counter @ 24; nibble @ 28; dataid = 0xABC; mode = nibble; } }
+  message CAN1.0x35 mk { e2e p11 { dataid = 0xABC; mode = nibble; maxdelta = 2; } }
+  message CAN2.0x36 res;
+  message CAN2.0x37 gp { e2e p11 { dataid = 0xABC; mode = nibble; } }
+}
+
+on message ma { this.can = 2; output(this); }
+on message mc { this.can = 2; output(this); }
+on message mo { this.can = 2; output(this); }
+on message mf { this.can = 2; output(this); }
+on message mn { this.can = 2; output(this); }
+on message mk { res.datalen = 1; res.byte(0) = e2eCheck(this); output(res); }
+on message CAN1.0x37 { gp.datalen = 8; gp.dword(0) = this.dword(0); gp.dword(4) = this.dword(4); output(gp); }
+</code></pre>
+<ul>
+<li><code>ma</code>, <code>mc</code>: стандартный заголовок (CRC в байте 0, счётчик и Data ID в байте 1);</li>
+<li><code>mo</code>: пример из спецификации (CRC на бите 64, счётчик на 72, nibble на 76, 16-байтовый FD-кадр);</li>
+<li><code>mf</code>, <code>mn</code>: счётчик не рядом с CRC: <code>crc @ 8; counter @ 36</code>;</li>
+<li><code>mk</code> проверяется (<code>maxdelta = 2</code>), <code>gp</code> создаёт кадры с собственным счётчиком.</li>
+</ul>
+<h3 id="ручной-вызов"><a class="header" href="#ручной-вызов">Ручной вызов</a></h3>
+<p>Кадр с блоком защищается при каждом <code>output</code> сам. Но все три функции можно вызвать руками: <code>e2eCheck(m)</code>,
+<code>e2eForward(m)</code>, <code>e2eProtect(m)</code>. Скрипт <code>e2e_explicit</code> вызывает их явно:</p>
+<pre><code class="language-c">/* E2E profile 1 with the three builtins called by hand (the other E2E scripts rely on the protection that output() adds).
+   0x30 on can1 carries a protected frame: e2eCheck(this) gives the status of its counter, e2eForward(this) writes the CRC again and keeps
+   the counter, the frame goes to can2 as it is; the status and the received counter leave in 0x33 on can2 (two bytes).
+   0x34 on can1 makes a frame of the script: its payload is protected with e2eProtect(own) (own counter 0, 1, 2, ...) and sent as the
+   copy `plain`, which has no e2e block, so output() does not protect it a second time (id 0x32 on can2). */
+variables
+{
+  message CAN1.0x30 src { e2e p01 { dataid = 0x123; mode = both; maxdelta = 3; } }
+  message CAN2.0x31 own { e2e p01 { dataid = 0x123; mode = both; } }
+  message CAN2.0x32 plain;
+  message CAN2.0x33 report;
+}
+
+on message src
+{
+  report.datalen = 2;
+  report.byte(0) = e2eCheck(this);
+  report.byte(1) = this.byte(1) &amp; 0x0F;
+  e2eForward(this);
+  this.can = 2;
+  output(this);
+  output(report);
+}
+
+on message CAN1.0x34
+{
+  own.datalen = 8;
+  own.dword(0) = this.dword(0);
+  own.dword(4) = this.dword(4);
+  e2eProtect(own);
+  plain = own;
+  plain.id = 0x32;
+  output(plain);
+}
+</code></pre>
+<ul>
+<li><code>src</code> принимается; <code>e2eCheck(this)</code> даёт статус счётчика, <code>e2eForward(this)</code> записывает CRC заново, не меняя счётчик,
+а <code>output(this)</code> отправляет кадр. Статус и принятый счётчик уходят отдельным кадром <code>0x33</code>;</li>
+<li><code>0x34</code> на can1 вызывает <code>e2eProtect(own)</code>: у кадра <code>own</code> собственный счётчик 0, 1, 2, …;</li>
+<li><code>plain = own;</code> копия <strong>без</strong> блока <code>e2e</code>: <code>output(plain)</code> её второй раз не защищает.</li>
+</ul>
+<p>Ручные вызовы нужны редко, потому что автоматическая защита покрывает основные случаи. Нужна осторожность: ручной вызов
+перед тем же <code>output</code> защищённого кадра шагнёт собственный счётчик дважды (<code>e2eProtect</code>) или будет перезаписан
+(<code>e2eForward</code> перед <code>output(m)</code> кадра из <code>variables</code>).</p>
+<h3 id="если-вход-нельзя-пересылать-без-проверки"><a class="header" href="#если-вход-нельзя-пересылать-без-проверки">Если вход нельзя пересылать без проверки</a></h3>
+<p>Пересылка считает CRC заново по данным, которые у кадра сейчас: кадр, пришедший с <strong>неверным</strong> CRC, уйдёт с верным, и
+приёмник ошибки не увидит. Поэтому, когда важно не передавать повреждённое, вход проверяют до пересылки:</p>
+<pre><code class="language-c">on message engine
+{
+  if (e2eCheck(this) == E2E_OK) {
+    this.rpm = this.rpm + 100;
+    this.can = 2;
+    output(this);
+  }
+}
+</code></pre>
+<p>Кадр с ошибкой не уходит (или уходит из ветки <code>else</code>, например с отметкой об ошибке: решает скрипт).</p>
+<h3 id="длина-кадра"><a class="header" href="#длина-кадра">Длина кадра</a></h3>
+<p>Кадр должен вмещать байт CRC, байт счётчика и (в режиме <code>nibble</code>) байт Data ID: <code>datalen</code> не меньше самого дальнего из
+них плюс 1, иначе <code>e2eProtect</code> и <code>e2eForward</code> это ошибка <code>arg</code>, кадр не уходит. У кадра из <code>variables</code> <code>datalen</code> ставят
+до защиты.</p>
+<h3 id="что-упрощено-по-сравнению-со-спецификацией"><a class="header" href="#что-упрощено-по-сравнению-со-спецификацией">Что упрощено по сравнению со спецификацией</a></h3>
+<p>Нет состояний <code>NONEWDATA</code>, <code>INITIAL</code>, <code>SYNC</code> и таймаутов приёма; <code>e2eForward</code> пересылает с принятым счётчиком и считает CRC
+заново, но не проверяет его (проверка это <code>e2eCheck</code> до пересылки). Подробности и допущения, которые нужно сверить с
+владельцем, лежат в описании языка <code>Core/cgw/v1/cgw_lang.md</code>, раздел «E2E».</p>
+<h3 id="статус-проверки"><a class="header" href="#статус-проверки">Статус проверки</a></h3>
+<p>Образцы кадров из спецификации (Data ID 0x123 и другие) проверены в эмуляторе Renode на прошивке и на ПК тремя реализациями;
+ожидаемые кадры тестов считает независимая библиотека <code>autosar-e2e</code>. На плате этот раздел проверен не весь: версия с
+сохранением принятого счётчика (<code>e2eForward</code>) проверена на ПК и в Renode.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="09_signals.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="09_signals.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>
