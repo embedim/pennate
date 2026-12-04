@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="custom-05085c17.css">
+        <link rel="stylesheet" href="custom-4ef5b370.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6eddf5f3.js";
+            window.path_to_searchindex_js = "searchindex-a7967c2f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdabcf3b.js"></script>
+        <script src="toc-b389abbd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -224,7 +224,8 @@ on message CAN1.*          { this.byte(0) = 9;  this.can = 2; output(this); }   
 on message *               { this.byte(0) = 10; this.can = 1; output(this); }   // anything
 on message 0x500-0x5FF     { this.byte(0) = 11; this.can = 2; output(this); }
 </code></pre>
-<p>Эталонная VM проигрывает такой же файл входов и выходов (<code>priority.vec</code>), и результат совпадает с правилами выше:</p>
+<p>Как проверить скрипт по файлу <code>.vec</code> в эмуляторе, описано в <a href="02_workflow.html">главе «Отладка скрипта»</a>. Полный файл
+<code>priority.vec</code> проверяет все обработчики этого скрипта и даёт те же результаты, что и правила выше:</p>
 <pre><code>in  can1 101 00    -&gt; out can2 101 01   точный id с каналом (1), а не 0x101 без канала (2) и не CAN1.* (9)
 in  can1 102 00    -&gt; out can2 102 03   точный id (3), а не диапазон CAN1.0x100-0x1FF (4)
 in  can1 150 00    -&gt; out can2 150 04   диапазон с каналом (4), а не CAN1.* (9)

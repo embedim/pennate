@@ -1,0 +1,13 @@
+:root {
+    --content-max-width: 80%;
+}
+
+/* icons of the web interface inside the text (inline svg, the colour follows the text) */
+.content svg.ico {
+    width: 1.1em;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    padding: 1px 3px;
+    border: 1px solid var(--table-border-color);
+    border-radius: 4px;
+}

@@ -29,7 +29,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="custom-05085c17.css">
+        <link rel="stylesheet" href="custom-4ef5b370.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -37,10 +37,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6eddf5f3.js";
+            window.path_to_searchindex_js = "searchindex-a7967c2f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdabcf3b.js"></script>
+        <script src="toc-b389abbd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -190,8 +190,7 @@
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="первый-скрипт"><a class="header" href="#первый-скрипт">Первый скрипт</a></h1>
 <p>Самый короткий полезный скрипт это мост: всё, что пришло на один канал, уходит на другой.</p>
-<pre><code class="language-c">/* Transparent bridge between can1 and can2. */
-on message CAN1.* { this.can = 2; output(this); }
+<pre><code class="language-c">on message CAN1.* { this.can = 2; output(this); }
 on message CAN2.* { this.can = 1; output(this); }
 </code></pre>
 <p>Три строки, два обработчика. Разберём первую:</p>
@@ -217,7 +216,7 @@ on message CAN2.* { this.can = 1; output(this); }
 <ol>
 <li>Кадр пришёл на <code>can1</code>. Контроллер положил его в очередь приёма.</li>
 <li>Поток шлюза взял кадр из очереди и искал обработчик: подошёл <code>CAN1.*</code>.</li>
-<li>VM runtime</li>
+<li>Скрипт выполнил обработчик: поставил канал 2 и вызвал <code>output</code>.</li>
 <li>Кадр попал в очередь передачи канала 2 и ушёл на шину.</li>
 </ol>
 <h2 id="что-если-обработчика-нет"><a class="header" href="#что-если-обработчика-нет">Что если обработчика нет</a></h2>
@@ -241,17 +240,124 @@ on timer t { ... }
 int clamp(long v) { ... }   // функции
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="рабочий-процесс"><a class="header" href="#рабочий-процесс">Рабочий процесс</a></h1>
-<h2 id="автозагрузка"><a class="header" href="#автозагрузка">Автозагрузка</a></h2>
-<p>Файл <code>main.cgx</code> загружается самой платой при старте.</p>
-<p>и один раз <code>cgw load</code> (или перезагрузка платы). Если мост поменялся, файл посылают заново: прежний нужно сначала
-удалить (<code>cgw del</code>), если места в fs не хватает на старую и новую копию сразу.</p>
-<p>Программа с другим именем лежит fs и загружается вручную:
-<code>cgw load outs.cgx</code>.</p>
-<h2 id="цикл-разработки"><a class="header" href="#цикл-разработки">Цикл разработки</a></h2>
-<pre><code>правка bridge.cgs → Build → Run
+<h1 id="отладка-скрипта"><a class="header" href="#отладка-скрипта">Отладка скрипта</a></h1>
+<p>Скрипт пишут в окне <strong>Editor</strong>: оно открывается кнопкой <svg class="ico" viewbox="0 0 16 16" aria-label="Editor"><path d="M5.6 3.8 2 8l3.6 4.2M10.4 3.8 14 8l-3.6 4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg> в колонке слева. Сборка и запуск работают прямо в браузере, ставить ничего не
+нужно, и для первого запуска плата не требуется.</p>
+<h2 id="пример"><a class="header" href="#пример">Пример</a></h2>
+<p>Самый короткий скрипт: при запуске программы он печатает строку в консоль. Кадры и шина CAN не нужны.</p>
+<pre><code class="language-c">on start
+{
+  print("Hello, CGW!");
+}
 </code></pre>
-<p>Для отладки скрипта в Emulator проигрывает файл с входными и ожидаемыми кадрами (формат <code>.vec</code>: «в канал пришёл кадр, шлюз должен выдать кадр»).</p>
+<p><code>on start</code> выполняется один раз при запуске программы, <code>print</code> выводит строку в консоль.</p>
+<h2 id="запуск-в-эмуляторе"><a class="header" href="#запуск-в-эмуляторе">Запуск в эмуляторе</a></h2>
+<ol>
+<li>
+<p><strong>Вставьте скрипт в окно <svg class="ico" viewbox="0 0 16 16" aria-label="Editor"><path d="M5.6 3.8 2 8l3.6 4.2M10.4 3.8 14 8l-3.6 4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg> Editor.</strong> Текст скрипта занимает верхнюю часть окна, вкладка <code>main.cgs</code>.</p>
+</li>
+<li>
+<p><strong>Нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Build"><g transform="rotate(-32 8 8)" fill="currentColor"><rect x="2.3" y="2.8" width="9.2" height="3.4" rx="0.9" /><rect x="6.1" y="6.2" width="2" height="7.4" rx="1" /></g></svg> <code>Build</code>.</strong> Компилятор соберёт скрипт. Внизу, на вкладке <code>Outputs</code>, появится строка с итогом:</p>
+<pre><code>[build] main.cgs: 56 bytes: 0 handler(s), 0 timer(s), 1 function(s), 4 code halfword(s), ...
+</code></pre>
+<p>Если в скрипте ошибка, вместо неё будет сообщение компилятора с номером строки.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/web_build.png" alt="Кнопка Build и вывод сборки"><span class="img-wrapper"><img src="images/web_build.png" alt="Кнопка Build и вывод сборки"></span></label></p>
+</li>
+<li>
+<p><strong>Нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Emulator"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M6 1.6v2.8M10 1.6v2.8M6 11.6v2.8M10 11.6v2.8M1.6 6h2.8M1.6 10h2.8M11.6 6h2.8M11.6 10h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg> (Emulator) в колонке слева и кнопку <code>Run</code>.</strong> Скрипт выполнится прямо в браузере:
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/web_emu_run.png" alt="Кнопка Run на вкладке Emulator"><span class="img-wrapper"><img src="images/web_emu_run.png" alt="Кнопка Run на вкладке Emulator"></span></label></p>
+<p>В <code>Outputs</code> появится строка скрипта:
+<label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/web_emu_output.png" alt="Результат запуска"><span class="img-wrapper"><img src="images/web_emu_output.png" alt="Результат запуска"></span></label></p>
+</li>
+</ol>
+<h2 id="проверка-по-вектору-файл-vec"><a class="header" href="#проверка-по-вектору-файл-vec">Проверка по вектору: файл <code>.vec</code></a></h2>
+<p>Скрипт можно проверить без платы и без шины: достаточно описать, какие кадры приходят и какие должны уйти. Такое описание
+называется вектором и хранится в файле <code>.vec</code>. Возьмём совсем маленький скрипт из двух обработчиков (подробнее о них в <a href="#обработчики-кадров">главе «Обработчики кадров»</a>): точный <code>0x101</code> и всё
+остальное с can1. Байт 0 в ответе показывает номер сработавшего обработчика.</p>
+<pre><code class="language-c">on message CAN1.0x101 { this.byte(0) = 1; this.can = 2; output(this); }
+on message CAN1.*     { this.byte(0) = 9; this.can = 2; output(this); }
+</code></pre>
+<p>Разберём первую строку обработчиков:</p>
+<pre><code class="language-c">on message CAN1.0x101 { this.byte(0) = 1; this.can = 2; output(this); }
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Часть</th><th>Что значит</th></tr>
+</thead>
+<tbody>
+<tr><td><code>on message CAN1.0x101</code></td><td>обработчик события «принят кадр»; <code>CAN1.0x101</code> значит «кадр с id <code>0x101</code>, принятый на can1»</td></tr>
+<tr><td><code>{ ... }</code></td><td>тело обработчика: оно выполняется один раз на каждый такой кадр</td></tr>
+<tr><td><code>this.byte(0) = 1</code></td><td>записать <code>1</code> в байт 0 принятого кадра; по этому числу в ответе видно, какой обработчик сработал</td></tr>
+<tr><td><code>this.can = 2</code></td><td>канал назначения кадра: сначала в <code>this.can</code> лежит канал приёма (1), мы ставим 2</td></tr>
+<tr><td><code>output(this)</code></td><td>отправить кадр в канал, записанный в <code>this.can</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>Вторая строка устроена так же, но селектор <code>CAN1.*</code> значит «любой кадр с can1», а в байт 0 пишется <code>9</code>. Если подходят оба
+обработчика, выбирается более точный: кадр <code>0x101</code> попадёт в первый, а все остальные кадры can1 во второй.</p>
+<p>Вектор к нему описывает два кадра. Одна строка файла это одно событие:</p>
+<pre><code># in: кадр на входе, out: кадр на выходе
+in  can1 101 00
+out can2 101 01
+in  can1 400 00
+out can2 400 09
+</code></pre>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Строка</th><th>Что значит</th></tr>
+</thead>
+<tbody>
+<tr><td><code>in  can1 101 00</code></td><td>на канал <code>can1</code> пришёл кадр с id <code>0x101</code> и данными <code>00</code></td></tr>
+<tr><td><code>out can2 101 01</code></td><td>шлюз обязан отправить на <code>can2</code> кадр с id <code>0x101</code> и данными <code>01</code></td></tr>
+<tr><td><code># ...</code></td><td>комментарий</td></tr>
+</tbody>
+</table>
+</div>
+<p>Идентификатор и данные пишутся в шестнадцатеричном виде без <code>0x</code>. Кадр <code>0x101</code> попадает в первый обработчик и получает
+в байт 0 число <code>01</code>, любой другой кадр с can1 (здесь <code>400</code>) попадает во второй и получает <code>09</code>.</p>
+<ol>
+<li>
+<p>Вставьте <code>ids.cgs</code> в редактор и нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Build"><g transform="rotate(-32 8 8)" fill="currentColor"><rect x="2.3" y="2.8" width="9.2" height="3.4" rx="0.9" /><rect x="6.1" y="6.2" width="2" height="7.4" rx="1" /></g></svg> <code>Build</code>.</p>
+</li>
+<li>
+<p>Нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Emulator"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M6 1.6v2.8M10 1.6v2.8M6 11.6v2.8M10 11.6v2.8M1.6 6h2.8M1.6 10h2.8M11.6 6h2.8M11.6 10h2.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" /></svg> (Emulator) в колонке слева.</p>
+</li>
+<li>
+<p>Нажмите <code>+</code> над редактором, введите имя <code>ids</code> и нажмите <code>OK</code>: появится файл <code>ids.vec</code>.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_new.png" alt="Создание файла .vec"><span class="img-wrapper"><img src="images/vec_new.png" alt="Создание файла .vec"></span></label></p>
+</li>
+<li>
+<p>Вставьте в него текст вектора.</p>
+</li>
+<li>
+<p>В колонке <code>Tests</code> справа нажмите <code>▶</code> рядом с <code>ids.vec</code>. Вектор проигрывается на последней собранной версии скрипта.</p>
+</li>
+</ol>
+<p>Если всё совпало, в <code>Tests</code> будет зелёная галочка и счёт <code>2/2</code>, у строк вектора галочки, а в <code>Outputs</code> строка <code>PASS</code>:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_ok_editor.png" alt="Строки вектора после успешного прогона"><span class="img-wrapper"><img src="images/vec_ok_editor.png" alt="Строки вектора после успешного прогона"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_ok_tests.png" alt="Результат в панели Tests"><span class="img-wrapper"><img src="images/vec_ok_tests.png" alt="Результат в панели Tests"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_ok_output.png" alt="Строка PASS в Outputs"><span class="img-wrapper"><img src="images/vec_ok_output.png" alt="Строка PASS в Outputs"></span></label></p>
+<p>Если кадр на выходе отличается от ожидаемого, красным отмечается строка <code>out</code>, а в <code>Outputs</code> написано, что ожидалось и что
+получено. Здесь в векторе ошибочно записано <code>02</code> вместо <code>09</code>:</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_bad_editor.png" alt="Строка вектора с расхождением"><span class="img-wrapper"><img src="images/vec_bad_editor.png" alt="Строка вектора с расхождением"></span></label></p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="images/vec_bad_output.png" alt="Сообщение о расхождении в Outputs"><span class="img-wrapper"><img src="images/vec_bad_output.png" alt="Сообщение о расхождении в Outputs"></span></label></p>
+<p>После правки скрипта нажмите <code>Build</code> и снова <code>▶</code>: результаты прошлого прогона сбрасываются при каждой новой сборке. Полный
+формат вектора (<code>fd</code>, расширенные id, <code>wait</code>) описан в главе «Пределы и отладка».</p>
+<h2 id="запуск-на-плате"><a class="header" href="#запуск-на-плате">Запуск на плате</a></h2>
+<p>Когда скрипт работает в эмуляторе, его можно отправить на плату. Вернитесь в редактор кнопкой <svg class="ico" viewbox="0 0 16 16" aria-label="Editor"><path d="M5.6 3.8 2 8l3.6 4.2M10.4 3.8 14 8l-3.6 4.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg> слева.</p>
+<p>Для подключения платы страницу нужно открыть в Chrome: плата подключается через Web Serial, в других браузерах кнопка
+<strong>Connect</strong> не сработает.</p>
+<ol>
+<li><strong>Подключите плату по USB и нажмите <code>Connect</code>.</strong> Выберите порт платы в окне браузера. Надпись <code>disconnected</code> рядом
+с кнопкой сменится на <code>connected</code>.</li>
+<li><strong>Нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Flash"><path d="M9.2 1 3.5 8.7h3.1L6 15l5.7-7.7H8.6z" fill="currentColor" /></svg> <code>Flash</code>.</strong> Программа загрузится на плату и запустится. После перезагрузки платы она пропадёт.</li>
+<li><strong>Нажмите <svg class="ico" viewbox="0 0 16 16" aria-label="Save"><path d="M2.5 2.5h7.6l3.4 3.4v7.6h-11z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" /><path d="M5.2 2.6v3.3h5.2V2.6" fill="none" stroke="currentColor" stroke-width="1.3" /><path d="M5.2 13.4V9.6h5.6v3.8" fill="none" stroke="currentColor" stroke-width="1.3" /></svg> <code>Save</code></strong>, когда скрипт работает как нужно. Программа запишется на плату в файл <code>main.cgx</code>, и плата будет
+загружать её сама при каждом включении.</li>
+</ol>
+<p>Остальные кнопки: <svg class="ico" viewbox="0 0 16 16" aria-label="Stop"><rect x="3.4" y="3.4" width="9.2" height="9.2" rx="1.2" fill="currentColor" /></svg> <strong>Stop</strong> останавливает программу на плате, <svg class="ico" viewbox="0 0 16 16" aria-label="Run"><path d="M4.5 2.6 13 8l-8.5 5.4z" fill="currentColor" /></svg> <strong>Run</strong> запускает её снова, флажок <code>no log</code> собирает
+программу без вывода <code>print</code>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="обработчики-кадров"><a class="header" href="#обработчики-кадров">Обработчики кадров</a></h1>
 <p>Обработчик <code>on message</code> это место, где скрипт реагирует на принятый кадр. Один скрипт может иметь много обработчиков; для
@@ -302,7 +408,8 @@ on message CAN1.*          { this.byte(0) = 9;  this.can = 2; output(this); }   
 on message *               { this.byte(0) = 10; this.can = 1; output(this); }   // anything
 on message 0x500-0x5FF     { this.byte(0) = 11; this.can = 2; output(this); }
 </code></pre>
-<p>Эталонная VM проигрывает такой же файл входов и выходов (<code>priority.vec</code>), и результат совпадает с правилами выше:</p>
+<p>Как проверить скрипт по файлу <code>.vec</code> в эмуляторе, описано в <a href="#отладка-скрипта">главе «Отладка скрипта»</a>. Полный файл
+<code>priority.vec</code> проверяет все обработчики этого скрипта и даёт те же результаты, что и правила выше:</p>
 <pre><code>in  can1 101 00    -&gt; out can2 101 01   точный id с каналом (1), а не 0x101 без канала (2) и не CAN1.* (9)
 in  can1 102 00    -&gt; out can2 102 03   точный id (3), а не диапазон CAN1.0x100-0x1FF (4)
 in  can1 150 00    -&gt; out can2 150 04   диапазон с каналом (4), а не CAN1.* (9)

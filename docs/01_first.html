@@ -28,7 +28,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="custom-05085c17.css">
+        <link rel="stylesheet" href="custom-4ef5b370.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-6eddf5f3.js";
+            window.path_to_searchindex_js = "searchindex-a7967c2f.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-fdabcf3b.js"></script>
+        <script src="toc-b389abbd.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -177,8 +177,7 @@
                     <main>
                         <h1 id="первый-скрипт"><a class="header" href="#первый-скрипт">Первый скрипт</a></h1>
 <p>Самый короткий полезный скрипт это мост: всё, что пришло на один канал, уходит на другой.</p>
-<pre><code class="language-c">/* Transparent bridge between can1 and can2. */
-on message CAN1.* { this.can = 2; output(this); }
+<pre><code class="language-c">on message CAN1.* { this.can = 2; output(this); }
 on message CAN2.* { this.can = 1; output(this); }
 </code></pre>
 <p>Три строки, два обработчика. Разберём первую:</p>
@@ -204,7 +203,7 @@ on message CAN2.* { this.can = 1; output(this); }
 <ol>
 <li>Кадр пришёл на <code>can1</code>. Контроллер положил его в очередь приёма.</li>
 <li>Поток шлюза взял кадр из очереди и искал обработчик: подошёл <code>CAN1.*</code>.</li>
-<li>VM runtime</li>
+<li>Скрипт выполнил обработчик: поставил канал 2 и вызвал <code>output</code>.</li>
 <li>Кадр попал в очередь передачи канала 2 и ушёл на шину.</li>
 </ol>
 <h2 id="что-если-обработчика-нет"><a class="header" href="#что-если-обработчика-нет">Что если обработчика нет</a></h2>
